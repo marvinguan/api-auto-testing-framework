@@ -27,7 +27,7 @@ class TestAuthWithAI:
             # 发送请求
             res = login_api.get_token(case["data"])
 
-            # ⚠️ 注意：由于 Restful-Booker 靶场的特殊性，无论成功失败都返回 200
+            # 由于 Restful-Booker 靶场的特殊性，无论成功失败都返回 200
             # 所以这里我们统一断言 HTTP 状态码为 200
             assert res.status_code == 200, f"预期状态码 200，实际 {res.status_code}"
 

@@ -24,7 +24,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
-    # 👇 替换了原来的 Docker 步骤，直接用源码启动，避开镜像被删的坑
+    # 替换原来的 Docker 步骤，直接用源码启动，避开镜像被删的坑
     - name: 克隆并启动 Restful-Booker 靶场
       run: |
         git clone https://github.com/mwinteringham/restful-booker.git
@@ -36,7 +36,7 @@ jobs:
     - name: 执行自动化测试
       env:
         BASE_URL: http://localhost:3001
-        # 👇 加上这一行，从 GitHub Secrets 里安全读取
+        # 从 GitHub Secrets 里安全读取
         DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       run: pytest
 
